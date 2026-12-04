@@ -423,10 +423,10 @@ const row = document.getElementById('reelrow');
 const UA = navigator.userAgent;
 const WEBKIT = /iP(hone|ad|od)/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || (/Safari/.test(UA) && !/Chrome|CriOS|Chromium|Android|Edg|OPR|FxiOS/.test(UA));
 row.innerHTML = REELS.map(([g, f, n, t]) => {
-  const src = `m2/${f}${SMALL ? '-s' : ''}.mp4`, bg = `background:#111 url(m2/${f}.webp) center/cover`;
+  const src = `m2/${f}${SMALL ? '-s' : ''}.mp4?v=2`, bg = `background:#111 url(m2/${f}.webp?v=2) center/cover`;
   const media = WEBKIT
     ? `<img class="rm" data-src="${src}" alt="${n} reel" style="${bg}">`
-    : `<video class="rm" data-src="${src}" poster="m2/${f}.webp" muted autoplay loop playsinline disablepictureinpicture preload="auto" aria-label="${n} reel" style="${bg}"></video>`;
+    : `<video class="rm" data-src="${src}" poster="m2/${f}.webp?v=2" muted autoplay loop playsinline disablepictureinpicture preload="auto" aria-label="${n} reel" style="${bg}"></video>`;
   return `<figure class="reel" data-g="${g}" style="margin:0"><div class="rf"><div class="isl"></div>${media}</div><figcaption><p>${n}<span>${t}</span></p></figcaption></figure>`;
 }).join('');
 
